@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><title>Manual de usuario · VB Punto de Venta</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+body{font:10.5pt/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:#16181b;margin:0}
+h1{font-size:26pt;margin:0 0 4mm;line-height:1.1}h2{font-size:15pt;margin:7mm 0 2mm;padding-bottom:1.5mm;border-bottom:2px solid #ff7a1a;break-after:avoid}
+h3{font-size:11.5pt;margin:4mm 0 1mm;break-after:avoid}p{margin:1.5mm 0}ol,ul{margin:1.5mm 0;padding-left:6mm}li{margin:.8mm 0}
+img{width:100%;border:1px solid #ddd;border-radius:6px;margin:2mm 0;break-inside:avoid}
+.half{width:72%;display:block;margin:2mm auto}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
+.cover .logo{width:28mm;height:28mm;border:0;margin-bottom:8mm}
+.cover .sub{font-size:14pt;color:#5b616c}.tag{display:inline-block;background:#fff1e6;color:#b8430a;font-weight:700;padding:1mm 3mm;border-radius:20mm;font-size:9pt;letter-spacing:.05em}
+.box{border:1px solid;border-radius:6px;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}
+.warn{background:#fff7e6;border-color:#f5b041}.dang{background:#fdeceb;border-color:#e6a19b}.tip{background:#eef7f0;border-color:#9ccfab}.up{background:#141210;color:#f3f5f8;border-color:#141210}.up b{color:#ffb37a}
+.toc li{margin:.6mm 0}.pb{break-before:page}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}td,th{border-bottom:1px solid #e2e2e2;padding:1.5mm;text-align:left;vertical-align:top}th{background:#f4f4f1}
+kbd{border:1px solid #bbb;border-bottom-width:2px;border-radius:3px;padding:0 1.2mm;font-size:9pt;font-family:inherit}
+.foot{color:#80868f;font-size:8.5pt;margin-top:8mm}
+</style></head><body>
+
+<div class="cover">
+ <img class="logo" src="img/logo.png" alt="">
+ <span class="tag">EDICIÓN GRATUITA · VERSIÓN 1.0</span>
+ <h1 style="margin-top:4mm">VB Punto de Venta</h1>
+ <div class="sub">Manual de usuario</div>
+ <p style="margin-top:10mm;max-width:130mm">Vendé, controlá tu stock y tu caja de forma simple. Funciona sin internet y todos tus datos quedan guardados en tu computadora.</p>
+ <p style="margin-top:30mm" class="sub">Vincular Business · vincularbusiness.com.ar</p>
+</div>
+
+<h2>Contenido</h2>
+<ol class="toc">
+ <li>Antes de empezar: lo importante</li><li>Instalación</li><li>Primer uso</li><li>Cargar productos</li><li>Abrir la caja</li><li>Vender</li><li>Ventas y anulaciones</li><li>Cerrar la caja</li><li>Copias de seguridad</li><li>Reportes</li><li>Configuración</li><li>Cambiar de computadora, actualizar y desinstalar</li><li>Problemas frecuentes</li><li>Mejorá tu sistema</li><li>Términos de uso y responsabilidad</li>
+</ol>
+
+<h2>1 · Antes de empezar: lo importante</h2>
+<div class="box warn"><b>Tus datos viven sólo en esta computadora.</b> VB Punto de Venta – Edición gratuita no usa internet ni servidores: los productos, las ventas y las cajas se guardan dentro de la computadora donde está instalado. <b>Vincular Business no ve, no guarda y no puede recuperar tu información.</b></div>
+<div class="box dang"><b>Si la computadora se rompe, se formatea, se la roban o le entra un virus, sin copia de seguridad se pierde todo.</b> Por eso el programa te recuerda hacer copias y te pide hacerlas al cerrar la caja. Hacerlas y guardarlas fuera de la computadora (pendrive, correo o Drive) es responsabilidad del comercio.</div>
+<p>Además:</p>
+<ul><li>El ticket que imprime es un <b>comprobante interno</b>: no es una factura ni reemplaza la facturación obligatoria.</li><li>Cada computadora tiene sus propios datos. No se comparten entre equipos.</li><li>Requisitos: Windows 10 u 11 con Microsoft Edge (viene con Windows) o Google Chrome. Impresora opcional (térmica de 58/80 mm o común) y lector de código de barras opcional (USB).</li></ul>
+
+<h2>2 · Instalación</h2>
+<ol>
+ <li>Copiá la carpeta <b>VB-PuntoDeVenta</b> (del pendrive o del archivo .zip descomprimido) a la computadora, por ejemplo al Escritorio.</li>
+ <li>Abrila y hacé doble clic en <b>INSTALAR.bat</b>.</li>
+ <li>Si Windows muestra «Windows protegió su PC», tocá <b>Más información → Ejecutar de todas formas</b>.</li>
+ <li>Se abre una ventana negra con los avisos importantes. Escribí <b>S</b> y apretá <kbd>Enter</kbd> para aceptar e instalar.</li>
+ <li>Al terminar aparece el ícono <b>VB Punto de Venta</b> en el Escritorio y en el menú Inicio (junto con este manual y el desinstalador). Podés abrirlo en ese momento escribiendo <b>S</b>.</li>
+</ol>
+<div class="box tip">No hace falta ser administrador ni tener internet. El programa queda en <i>C:\Usuarios\(tu usuario)\AppData\Local\VB-PuntoDeVenta</i>. Una vez instalado podés borrar la carpeta que copiaste.</div>
+
+<h2>3 · Primer uso</h2>
+<p>La primera vez se abre la pantalla de bienvenida. Completá el <b>nombre del negocio</b> (obligatorio), la dirección y el teléfono (salen en el ticket) y tu nombre. Leé el aviso, marcá <b>«Leí y acepto»</b> y tocá <b>Empezar</b>.</p>
+<img class="half" src="img/01-bienvenida.png" alt="">
+<p>Si ya usabas el programa en otra computadora, tocá <b>«Ya tengo una copia: restaurar»</b> y elegí tu archivo de copia (ver punto 9).</p>
+<p>Después vas a ver la pantalla de <b>Inicio</b> con lo vendido hoy, el estado de la caja, los productos con poco stock y cuándo hiciste la última copia de seguridad.</p>
+<img src="img/02-inicio.png" alt="">
+
+<h2 class="pb">4 · Cargar productos</h2>
+<h3>Uno por uno</h3>
+<ol><li>Entrá a <b>📦 Productos</b> y tocá <b>＋ Nuevo producto</b>.</li><li><b>Nombre</b> y <b>precio de venta</b> son obligatorios.</li><li><b>Código</b>: hacé clic en el campo y escaneá el producto con el lector, o escribí un código propio corto (por ejemplo <i>101</i>) para tipearlo rápido al vender.</li><li><b>Costo</b> (opcional): te muestra la ganancia por unidad y la ganancia estimada en Reportes.</li><li><b>Stock</b> y <b>mínimo</b>: cuando el stock llega al mínimo, aparece en «Poco stock».</li><li><b>Se vende por</b>: elegí <i>Kilo</i> para fiambres, verduras o productos a granel.</li><li>Tocá <b>Guardar</b>.</li></ol>
+<img class="half" src="img/04-nuevo-producto.png" alt="">
+<p>Con <b>± Stock</b> sumás la mercadería que entró o corregís el stock real después de contar. Para que un producto no aparezca más en Vender sin perderlo, ponelo como <b>Pausado</b>.</p>
+<h3>Muchos productos a la vez (planilla)</h3>
+<ol><li>Tocá <b>⬆ Importar planilla</b> y después <b>⬇ Bajar planilla de ejemplo</b>.</li><li>Abrila en Excel o Google Sheets y completá una fila por producto: <i>codigo; nombre; categoria; precio; costo; stock; minimo</i>. Sólo nombre y precio son obligatorios.</li><li>Guardala como <b>CSV</b> (en Excel: Archivo → Guardar como → «CSV UTF-8» o «CSV (delimitado por comas)»).</li><li>Volvé a <b>⬆ Importar planilla → Elegir archivo CSV</b>.</li></ol>
+<img class="half" src="img/05-importar.png" alt="">
+<div class="box tip">Si un código ya existe, la importación <b>actualiza</b> ese producto (precio, stock, etc.). Así podés actualizar precios en masa editando la planilla. Si el nombre termina en <b>(kg)</b>, se vende por kilo. Con <b>⬇ Exportar</b> bajás todos tus productos en la misma planilla.</div>
+<h3>Aumentos de precios</h3>
+<p>Con <b>％ Aumentar precios</b> subís (o bajás con un número negativo) todos los precios o los de una categoría, con redondeo a $ 10, $ 50 o $ 100. Guardá una copia de seguridad antes.</p>
+<img src="img/03-productos.png" alt="">
+
+<h2 class="pb">5 · Abrir la caja</h2>
+<p>En <b>💵 Caja</b> tocá <b>Abrir caja</b> e ingresá el efectivo con el que empezás el día (el cambio). Si te olvidás, el sistema te lo pide al cobrar la primera venta.</p>
+
+<h2>6 · Vender</h2>
+<ol><li>Entrá a <b>🛒 Vender</b>. El cursor ya está en el buscador.</li><li><b>Con lector:</b> escaneá y el producto se agrega solo. <b>Sin lector:</b> escribí parte del nombre o el código y tocá el producto, o apretá <kbd>Enter</kbd> si hay uno solo.</li><li>Los productos por kilo piden los kg (por ejemplo <i>0,350</i>) o el importe a vender ($).</li><li>Ajustá cantidades con <b>+</b> y <b>−</b>, o escribí la cantidad. <b>✕</b> quita la línea.</li><li>Para algo que no está cargado usá <b>＋ Importe libre</b>.</li><li>Elegí el <b>descuento</b> (si corresponde) y la <b>forma de pago</b>: Efectivo, Débito, Crédito o Transferencia / QR.</li><li>En efectivo podés escribir <b>con cuánto paga</b> y te calcula el vuelto.</li><li>Tocá <b>✔ Cobrar</b>. Podés imprimir el ticket y seguir con la próxima venta con <kbd>Enter</kbd>.</li></ol>
+<img src="img/06-vender.png" alt="">
+<img class="half" src="img/07-venta-ok.png" alt="">
+
+<h2 class="pb">7 · Ventas y anulaciones</h2>
+<p>En <b>🧾 Ventas</b> elegís el día y ves todas las ventas con hora, detalle, forma de pago y total. Con <b>Ver</b> podés <b>reimprimir</b> el ticket o <b>anular</b> la venta: el stock vuelve, deja de sumar en caja y reportes, y queda registrada como anulada con su motivo. Con <b>⬇ Exportar ventas</b> bajás todas las ventas en una planilla para tu contador.</p>
+<img src="img/10-ventas.png" alt="">
+
+<h2>8 · Cerrar la caja</h2>
+<ol><li>Durante el día registrá en <b>💵 Caja</b> los <b>retiros o gastos</b> (pago a un proveedor, retiro del dueño) y los <b>ingresos</b> de efectivo que no son ventas.</li><li>Al terminar tocá <b>Cerrar caja</b>, contá el efectivo y escribilo. El sistema te dice si coincide, si sobra o si falta.</li><li>Podés imprimir el cierre. Después <b>guardá la copia de seguridad</b> (el programa te lo propone).</li></ol>
+<img src="img/08-caja.png" alt="">
+<img class="half" src="img/09-cierre.png" alt="">
+
+<h2 class="pb">9 · Copias de seguridad</h2>
+<div class="box dang"><b>Es lo más importante del manual.</b> Sin copia, si la computadora falla se pierden todos los productos y ventas.</div>
+<h3>Guardar una copia</h3>
+<ol><li>Tocá <b>💾 Copia</b> (arriba a la derecha, en cualquier pantalla) o <b>Guardar copia</b> al cerrar la caja.</li><li>Se guarda un archivo <b>VB-copia_(negocio)_(fecha).vbpv</b> en la carpeta <b>Descargas</b>.</li><li><b>Pasalo fuera de la computadora:</b> copialo a un pendrive, mandatelo por correo o subilo a Google Drive. Una copia que queda sólo en la misma computadora no te protege.</li></ol>
+<img class="half" src="img/13-copia.png" alt="">
+<p><b>¿Cada cuánto?</b> Todos los días al cerrar la caja. Si pasan 3 días sin copia el programa muestra un aviso amarillo, y a los 7 días un aviso rojo en todas las pantallas.</p>
+<img src="img/16-aviso-copia.png" alt="">
+<h3>Restaurar una copia</h3>
+<ol><li>Entrá a <b>⚙️ Configuración → ♻ Restaurar una copia</b> (o, en una instalación nueva, a <b>«Ya tengo una copia: restaurar»</b> en la bienvenida).</li><li>Elegí el archivo <b>.vbpv</b>. El programa te muestra la fecha y cuántos productos y ventas tiene.</li><li>Confirmá. <b>Reemplaza todos los datos actuales</b> por los de la copia.</li></ol>
+
+<h2>10 · Reportes</h2>
+<p>En <b>📊 Reportes</b> elegís el período (hoy, ayer, semana, mes, 30 días) y ves: total vendido, cantidad de ventas, ticket promedio, ganancia estimada (si cargaste costos), ventas por día, por forma de pago, los productos más vendidos y los que tienen poco stock.</p>
+<img src="img/11-reportes.png" alt="">
+
+<h2 class="pb">11 · Configuración</h2>
+<ul><li><b>Datos del negocio:</b> nombre, dirección, teléfono y CUIT para el ticket.</li><li><b>Ticket:</b> si usás impresora, el ancho del papel (58 u 80 mm) y el mensaje al pie. Con <b>Imprimir prueba</b> verificás la impresora. Funciona con cualquier impresora instalada en Windows; en el cuadro de impresión elegí la impresora y, la primera vez, márgenes «Ninguno» y sin encabezados.</li><li><b>Copias de seguridad:</b> guardar y restaurar.</li><li><b>Seguridad:</b> PIN opcional (4 a 8 números) para entrar al sistema y botón 🔒 para bloquearlo. Si lo olvidás, se entra restaurando la última copia.</li><li><b>Mejorá tu sistema:</b> información para pasar al Sistema VB completo.</li><li><b>Acerca de:</b> versión, ayuda por WhatsApp y, en «Zona peligrosa», borrar todos los datos (pide escribir BORRAR).</li></ul>
+<img src="img/12-config.png" alt="">
+
+<h2>12 · Cambiar de computadora, actualizar y desinstalar</h2>
+<h3>Cambiar de computadora</h3>
+<ol><li>En la computadora vieja: <b>💾 Copia</b> y pasá el archivo a un pendrive.</li><li>En la nueva: instalá VB Punto de Venta (punto 2).</li><li>En la bienvenida, marcá el aviso y tocá <b>«Ya tengo una copia: restaurar»</b>.</li></ol>
+<h3>Actualizar a una versión nueva</h3>
+<p>Guardá una copia y ejecutá el <b>INSTALAR.bat</b> de la versión nueva. Se reemplaza el programa y <b>tus datos se conservan</b>.</p>
+<h3>Desinstalar</h3>
+<p>Menú Inicio → <b>VB Punto de Venta → Desinstalar</b>. Primero guardá una copia. El desinstalador quita el programa y los accesos directos y te pregunta si querés borrar los datos (sólo los borra si escribís BORRAR).</p>
+
+<h2 class="pb">13 · Problemas frecuentes</h2>
+<table><tr><th style="width:38%">Problema</th><th>Solución</th></tr>
+<tr><td>El lector de códigos no agrega el producto</td><td>Hacé clic en el buscador de Vender antes de escanear. Verificá que el producto tenga cargado ese código en Productos. El lector tiene que estar configurado para enviar <kbd>Enter</kbd> al final (casi todos vienen así).</td></tr>
+<tr><td>El ticket sale con márgenes o encabezados</td><td>En el cuadro de impresión: «Más opciones» → Márgenes: Ninguno, y desmarcar «Encabezados y pies de página». Elegí la impresora térmica como destino.</td></tr>
+<tr><td>No encuentro la copia de seguridad</td><td>Está en la carpeta <b>Descargas</b>, con nombre <i>VB-copia_…vbpv</i>.</td></tr>
+<tr><td>Abrí el programa y no están mis datos</td><td>Abrilo siempre desde el ícono <b>VB Punto de Venta</b> (no abriendo el archivo index.html). Si los datos se perdieron, restaurá tu última copia.</td></tr>
+<tr><td>Aparece «No se pudo guardar»</td><td>El disco puede estar lleno o con problemas. Guardá una copia de inmediato, liberá espacio y reiniciá la computadora.</td></tr>
+<tr><td>Olvidé el PIN</td><td>En la pantalla del PIN tocá «Restaurar copia» y elegí tu última copia.</td></tr>
+<tr><td>Quiero usarlo en dos cajas o ver las ventas desde el celular</td><td>La edición gratuita es para una sola computadora. Para eso está el <b>Sistema VB</b> con nube (punto 14).</td></tr>
+<tr><td>Windows no deja ejecutar INSTALAR.bat</td><td>«Más información → Ejecutar de todas formas». Si el antivirus lo bloquea, consultá a quien te lo instaló.</td></tr></table>
+
+<h2>14 · Mejorá tu sistema</h2>
+<div class="box up"><p><b>VB Punto de Venta gratis es el primer paso.</b> Cuando tu negocio lo necesite, Vincular Business te arma el <b>Sistema VB</b> con los módulos para tu rubro: almacenes, kioscos, distribuidoras, gastronomía, gimnasios, estética, talleres y más.</p>
+<ul><li>☁️ Nube con copias automáticas y tu negocio en el celular</li><li>👥 Varias cajas, usuarios y permisos</li><li>📒 Clientes, fiado y cuenta corriente · ⭐ club y fidelización</li><li>🧾 Facturación electrónica, proveedores y compras</li><li>🛍️ Tienda online y pedidos por WhatsApp</li><li>🤖 Asistente con inteligencia artificial y reportes avanzados</li></ul>
+<p><b>No empezás de cero:</b> pasamos tus productos y ventas desde tu copia de seguridad.</p></div>
+<p>Pedilo desde el mismo programa: <b>🚀 Mejorá tu sistema → 📝 Pedir la mejora</b>. Se abre WhatsApp con el mensaje armado; lo revisás y lo enviás. También podés ver las demos en <b>vincularbusiness.com.ar</b>.</p>
+<img src="img/14-mejorar.png" alt="">
+
+<h2 class="pb">15 · Términos de uso y responsabilidad</h2>
+<ol>
+<li><b>Licencia.</b> Vincular Business otorga al comercio el uso gratuito de VB Punto de Venta – Edición gratuita en sus computadoras. No se permite venderlo, modificarlo para revenderlo ni quitarle las marcas de Vincular Business.</li>
+<li><b>Funcionamiento local.</b> El programa funciona íntegramente en la computadora donde se instala. No envía datos a servidores de Vincular Business ni de terceros. Sólo usa internet si el usuario elige abrir WhatsApp o la web de Vincular Business.</li>
+<li><b>Datos y copias de seguridad.</b> Los datos cargados son propiedad y responsabilidad exclusiva del comercio. Vincular Business no tiene acceso a ellos y no puede recuperarlos. Realizar copias de seguridad periódicas y guardarlas fuera del equipo es responsabilidad del comercio.</li>
+<li><b>Sin garantía.</b> El programa se entrega «tal cual», sin garantías de ningún tipo. Vincular Business no se responsabiliza por pérdidas de información, lucro cesante, fallas del equipo o del sistema operativo, virus, borrados accidentales, errores de carga de precios o stock, ni por el uso que se haga del programa.</li>
+<li><b>No es un sistema fiscal.</b> Los tickets son comprobantes internos y no reemplazan la facturación exigida por ARCA ni otras obligaciones impositivas.</li>
+<li><b>Soporte.</b> La edición gratuita no incluye soporte garantizado. Las consultas se atienden por WhatsApp según disponibilidad. El soporte con tiempos de respuesta está incluido en los planes del Sistema VB.</li>
+<li><b>Aceptación.</b> Al instalar el programa y al marcar «Leí y acepto» en la bienvenida, el comercio acepta estos términos. La fecha y el nombre de quien aceptó quedan registrados en Configuración.</li>
+</ol>
+<p class="foot">VB Punto de Venta – Edición gratuita · versión 1.0 · © Vincular Business · vincularbusiness.com.ar</p>
+</body></html>

@@ -1,0 +1,16 @@
+VB PUNTO DE VENTA - Edicion gratuita 1.0.0
+Vincular Business - vincularbusiness.com.ar
+
+INSTALAR
+  1. Copie esta carpeta a la computadora (por ejemplo al Escritorio).
+  2. Doble clic en INSTALAR.bat
+  3. Si Windows avisa "Windows protegio su PC": Mas informacion > Ejecutar de todas formas.
+  4. Escriba S y Enter para aceptar.
+  5. Abra "VB Punto de Venta" desde el Escritorio.
+
+IMPORTANTE
+  - Los datos quedan SOLO en esta computadora. Vincular Business no los ve ni puede recuperarlos.
+  - Guarde una COPIA DE SEGURIDAD cada dia (boton "Copia") y pasela a un pendrive o al correo.
+  - El programa se entrega "tal cual", sin garantias. El ticket no es factura.
+
+Manual completo: "Manual de usuario - VB Punto de Venta.pdf"
