@@ -60,6 +60,13 @@ table.t tr.off td{opacity:.5;text-decoration:line-through}
 .pb{border:1px solid var(--ln);background:var(--s1);border-radius:12px;padding:.7rem;text-align:left;cursor:pointer;min-height:86px;display:flex;flex-direction:column;gap:.25rem}
 .pb:hover{border-color:var(--or)}.pb b{font-size:.92rem;line-height:1.2}.pb .p{font-weight:700;color:var(--ortx)}.pb .s{font-size:.75rem;color:var(--mut)}.pb.sin{opacity:.6}
 .cart{position:sticky;top:76px}
+.fbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem;margin-bottom:.9rem}
+.fk{min-height:54px;min-width:0;border:1px solid var(--ln);background:var(--s1);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;cursor:pointer;line-height:1.1;padding:.25rem;text-align:center}
+.fk:hover{border-color:var(--or)}.fk b{font-size:.76rem;overflow-wrap:anywhere}.fk small{font-size:.72rem;color:var(--mut);font-weight:800}
+.fk.on{background:var(--ors);border-color:var(--or);color:var(--ortx)}.fk.go{background:var(--ok);border-color:var(--ok);color:#fff}.fk.go small{color:#fff}
+.ci.sel{background:var(--ors);border-radius:8px;box-shadow:-6px 0 0 var(--ors),6px 0 0 var(--ors)}.ci .nm{cursor:pointer}
+kbd{display:inline-block;border:1px solid var(--ln);border-bottom-width:2px;border-radius:5px;padding:0 .35rem;font:700 .78rem system-ui;background:var(--s1)}
+@media (max-width:1100px){.fbar{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .ci{display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;padding:.55rem 0;border-bottom:1px solid var(--ln)}
 .ci .q{display:flex;align-items:center;gap:.3rem}.ci .q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln);background:var(--s1);cursor:pointer;font-weight:700}
 .ci .q input{width:64px;text-align:center;padding:.3rem;border:1px solid var(--ln);border-radius:8px}
@@ -83,7 +90,7 @@ table.t tr.off td{opacity:.5;text-decoration:line-through}
 .lock .box{width:100%;max-width:340px;text-align:center}
 .wz{max-width:640px;margin:2rem auto}
 @media (max-width:900px){.pos{grid-template-columns:1fr}.cart{position:static}}
-@media (max-width:760px){#app{flex-direction:column}#side{width:auto;height:auto;position:fixed;bottom:0;left:0;right:0;top:auto;z-index:20;flex-direction:row}
+@media (max-width:760px){.fbar{display:none}#app{flex-direction:column}#side{width:auto;height:auto;position:fixed;bottom:0;left:0;right:0;top:auto;z-index:20;flex-direction:row}
  #side .brand,#side .foot{display:none}#nav{display:flex;overflow-x:auto;padding:.3rem;gap:.15rem}#nav button{flex-direction:column;gap:.1rem;font-size:.68rem;padding:.4rem .5rem;min-width:62px;align-items:center;text-align:center}#nav .up{margin-top:0}
  main{padding-bottom:72px}#view{padding:.8rem}#banners{padding:0 .8rem}#bar{padding:.6rem .8rem}}
 @media print{body>*{display:none!important}}
@@ -206,13 +213,13 @@ function wa(text){const t=text+(S.biz.name?'\n\nNegocio: '+S.biz.name:'')+(S.biz
 /* ----- Vender ----- */
 let CART=[],cat='*',PAY='ef',DISC=0,RECV='';
 V.vender=function(){
- $('#view').innerHTML=`<div class="pos"><div>
-  <div class="row"><input class="in" id="q" placeholder="Buscar por nombre o escanear código de barras… (Enter agrega)" autocomplete="off" style="flex:1;min-width:220px;font-size:1.05rem;padding:.75rem .85rem"><button class="btn" id="libre" title="Vender un importe sin producto cargado">＋ Importe libre</button></div>
+ $('#view').innerHTML=`<div class="fbar" id="fbar"></div><div class="pos"><div>
+  <div class="row"><input class="in" id="q" placeholder="Buscar o escanear código… (Enter agrega · 3*código = 3 unidades)" autocomplete="off" style="flex:1;min-width:220px;font-size:1.05rem;padding:.75rem .85rem"><button class="btn" id="libre" title="Vender un importe sin producto cargado">＋ Importe libre</button></div>
   <div class="cats" id="cats"></div><div class="prods" id="prods"></div></div>
   <div class="card cart" id="cart"></div></div>`;
  const q=$('#q');q.focus();
  q.oninput=()=>prods();
- q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=q.value.trim();if(!v)return;const L=findP(v);const ex=S.products.find(p=>p.active!==false&&p.code&&p.code===v);const p=ex||(L.length===1?L[0]:null);if(p){addC(p);q.value='';prods();}else toast(L.length?'Hay varios: tocá el que querés':'No se encontró "'+v+'"');}};
+ q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();let v=q.value.trim();if(!v)return;let mul=0;const mm=/^(\d+(?:[.,]\d+)?)\s*\*\s*(.+)$/.exec(v);if(mm){mul=pQ(mm[1]);v=mm[2].trim();}const L=findP(v);const ex=S.products.find(p=>p.active!==false&&p.code&&p.code===v);const p=ex||(L.length===1?L[0]:null);if(p){if(p.unit==='kg'&&!mul)pesar(p);else addC(p,mul>0?mul:1);q.value='';prods();}else toast(L.length?'Hay varios: tocá el que querés':'No se encontró "'+v+'"');}};
  $('#libre').onclick=libre;
  cats();prods();cart();};
 function findP(v){v=v.toLowerCase().trim();const A=S.products.filter(p=>p.active!==false);if(!v)return A;return A.filter(p=>(p.name||'').toLowerCase().includes(v)||(p.code||'').toLowerCase()===v||(p.code||'').toLowerCase().startsWith(v));}
@@ -220,23 +227,26 @@ function cats(){const used=[...new Set(S.products.filter(p=>p.active!==false).ma
 function prods(){const v=($('#q')||{}).value||'';let L=findP(v);if(cat!=='*'&&!v)L=L.filter(p=>(p.cat||'General')===cat);L=L.slice().sort((a,b)=>a.name.localeCompare(b.name,'es'));
  $('#prods').innerHTML=L.length?L.slice(0,120).map(p=>`<button class="pb ${p.stock<=0?'sin':''}" data-p="${p.id}"><b>${esc(p.name)}</b><span class="p">${$m(p.price)}${p.unit==='kg'?' /kg':''}</span><span class="s">${p.stock<=0?'Sin stock':'Stock: '+$q(p.stock)}${p.code?' · '+esc(p.code):''}</span></button>`).join(''):`<div class="empty card" style="grid-column:1/-1">${S.products.length?'No hay productos con esa búsqueda.':'Todavía no cargaste productos. <br><br><button class="btn pr" data-go3="productos">Cargar productos</button>'}</div>`;
  $$('#prods [data-p]').forEach(b=>b.onclick=()=>{const p=S.products.find(x=>x.id===b.dataset.p);if(p.unit==='kg')pesar(p);else addC(p);});bindCommon();}
-function addC(p,qty){qty=qty||1;const l=CART.find(x=>x.pid===p.id&&!x.free);if(l&&p.unit!=='kg')l.qty+=qty;else CART.push({pid:p.id,name:p.name,price:p.price,cost:p.cost||0,qty,unit:p.unit});if(p.stock-qty<0)toast('Ojo: «'+p.name+'» queda sin stock');cart();}
+let SEL=-1;
+function addC(p,qty){qty=qty||1;const i=CART.findIndex(x=>x.pid===p.id&&!x.free);if(i>=0&&p.unit!=='kg'){CART[i].qty+=qty;SEL=i;}else{CART.push({pid:p.id,name:p.name,price:p.price,cost:p.cost||0,qty,unit:p.unit});SEL=CART.length-1;}if(p.stock-qty<0)toast('Ojo: «'+p.name+'» queda sin stock');cart();}
 function pesar(p){modal(`<h2>${esc(p.name)}</h2><p class="mut">${$m(p.price)} por kg</p><label class="f"><span>Cantidad en kg (ej.: 0,350)</span><input class="in" id="kg" inputmode="decimal" autofocus></label><label class="f"><span>…o importe a vender ($)</span><input class="in" id="imp" inputmode="decimal"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Agregar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;const ok=()=>{let kg=pQ(m.querySelector('#kg').value);const imp=pM(m.querySelector('#imp').value);if(!(kg>0)&&imp>0)kg=Math.round(imp/p.price*1000)/1000;if(!(kg>0))return toast('Ingresá los kg o el importe');close();addC(p,kg);};m.querySelector('[data-ok]').onclick=ok;m.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')ok();});});}
-function libre(){modal(`<h2>Importe libre</h2><p class="mut sm">Para vender algo que no está cargado. No descuenta stock.</p><label class="f"><span>Descripción</span><input class="in" id="ld" value="Varios"></label><label class="f"><span>Importe ($)</span><input class="in" id="li" inputmode="decimal" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Agregar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;const ok=()=>{const v=pM(m.querySelector('#li').value);if(!(v>0))return toast('Ingresá un importe');CART.push({pid:'',free:1,name:m.querySelector('#ld').value.trim()||'Varios',price:v,cost:0,qty:1,unit:'u'});close();cart();};m.querySelector('[data-ok]').onclick=ok;m.querySelector('#li').onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function libre(){modal(`<h2>Importe libre</h2><p class="mut sm">Para vender algo que no está cargado. No descuenta stock.</p><label class="f"><span>Descripción</span><input class="in" id="ld" value="Varios"></label><label class="f"><span>Importe ($)</span><input class="in" id="li" inputmode="decimal" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Agregar</button></div>`,m=>{m.querySelector('[data-x]').onclick=close;const ok=()=>{const v=pM(m.querySelector('#li').value);if(!(v>0))return toast('Ingresá un importe');CART.push({pid:'',free:1,name:m.querySelector('#ld').value.trim()||'Varios',price:v,cost:0,qty:1,unit:'u'});SEL=CART.length-1;close();cart();};m.querySelector('[data-ok]').onclick=ok;m.querySelector('#li').onkeydown=e=>{if(e.key==='Enter')ok();};});}
 const lineT=l=>Math.round(l.price*l.qty);
 function totals(){const sub=CART.reduce((a,l)=>a+lineT(l),0);const disc=Math.round(sub*(DISC||0)/100);return{sub,disc,total:sub-disc};}
 function cart(){const T=totals(),rc=pM(RECV),ch=PAY==='ef'&&rc>0?rc-T.total:0;
  $('#cart').innerHTML=`<div class="row"><h3 style="margin:0;flex:1">Venta actual</h3>${CART.length?'<button class="btn sm dg" id="clr">Vaciar</button>':''}</div>
- ${CART.length?CART.map((l,i)=>`<div class="ci"><div><b>${esc(l.name)}</b><div class="mut sm">${$m(l.price)}${l.unit==='kg'?' /kg':''}</div></div><div class="r"><b>${$m(lineT(l))}</b></div>
+ ${CART.length?CART.map((l,i)=>`<div class="ci ${i===SEL?'sel':''}"><div class="nm" data-sel="${i}" title="Elegir esta línea (F9 cantidad · F10 precio)"><b>${esc(l.name)}</b><div class="mut sm">${$m(l.price)}${l.unit==='kg'?' /kg':''}${l.chg?' · precio cambiado':''}</div></div><div class="r"><b>${$m(lineT(l))}</b></div>
   <div class="q"><button data-d="${i}" aria-label="menos">−</button><input data-qi="${i}" value="${String(l.qty).replace('.',',')}" inputmode="decimal"><button data-u="${i}" aria-label="más">+</button><span class="mut sm">${l.unit==='kg'?'kg':''}</span></div><div class="r"><button class="btn sm" data-rm="${i}" title="Quitar">✕</button></div></div>`).join(''):'<div class="empty">Tocá un producto o escaneá un código para empezar.</div>'}
  <div class="row" style="margin-top:.7rem"><span class="mut">Subtotal</span><span class="sp"></span><span>${$m(T.sub)}</span></div>
  <div class="row"><span class="mut">Descuento</span><span class="sp"></span><select class="in" id="disc" style="width:auto;padding:.3rem .5rem">${[0,5,10,15,20,25,30].map(d=>`<option value="${d}" ${d===DISC?'selected':''}>${d} %</option>`).join('')}</select>${T.disc?`<span class="no-t">−${$m(T.disc)}</span>`:''}</div>
  <div class="row" style="margin-top:.4rem"><span>Total</span><span class="sp"></span><span class="tot">${$m(T.total)}</span></div>
  <div class="pays">${PAYS.map(p=>`<button data-pay="${p[0]}" class="${p[0]===PAY?'on':''}">${p[1]}</button>`).join('')}</div>
  ${PAY==='ef'?`<label class="f"><span>Paga con ($) — opcional</span><input class="in" id="recv" inputmode="decimal" value="${esc(RECV)}" placeholder="${mIn(T.total)}"></label><div class="row"><span class="mut">Vuelto</span><span class="sp"></span><b class="${ch<0?'no-t':''}" id="chg">${rc>0?$m(ch):'—'}</b></div>`:''}
- <button class="btn ok lg" id="cobrar" style="width:100%;margin-top:.8rem" ${CART.length?'':'disabled'}>✔ Cobrar ${$m(T.total)}</button>
+ <button class="btn ok lg" id="cobrar" style="width:100%;margin-top:.8rem" ${CART.length?'':'disabled'}>✔ Cobrar ${$m(T.total)} <kbd style="color:#111">F12</kbd></button>
  ${S.caja.open?'':'<p class="sm mut" style="margin:.5rem 0 0">La caja está cerrada: al cobrar te pedimos abrirla.</p>'}`;
+ if(SEL>=CART.length)SEL=CART.length-1;fbar();
  const c=$('#cart');
+ c.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.sel;cart();});
  c.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const l=CART[b.dataset.u];l.qty=l.unit==='kg'?Math.round((l.qty+0.1)*1000)/1000:l.qty+1;cart();});
  c.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const l=CART[b.dataset.d];const st=l.unit==='kg'?0.1:1;if(l.qty-st<=0)CART.splice(b.dataset.d,1);else l.qty=Math.round((l.qty-st)*1000)/1000;cart();});
  c.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{CART.splice(b.dataset.rm,1);cart();});
@@ -244,13 +254,34 @@ function cart(){const T=totals(),rc=pM(RECV),ch=PAY==='ef'&&rc>0?rc-T.total:0;
  c.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{PAY=b.dataset.pay;cart();});
  const dsc=$('#disc');if(dsc)dsc.onchange=()=>{DISC=+dsc.value;cart();};
  const r=$('#recv');if(r){r.oninput=()=>{RECV=r.value;const T2=totals(),v=pM(RECV),e=$('#chg');e.textContent=v>0?$m(v-T2.total):'—';e.className=v>0&&v<T2.total?'no-t':'';};r.onkeydown=e=>{if(e.key==='Enter')cobrar();};}
- const cl=$('#clr');if(cl)cl.onclick=()=>ask('Vaciar la venta','Se quitan todos los productos de la venta actual.',()=>{CART=[];DISC=0;RECV='';cart();},'Vaciar',true);
+ const cl=$('#clr');if(cl)cl.onclick=()=>vaciar();
  $('#cobrar').onclick=cobrar;}
 function cobrar(){if(!CART.length)return;if(!S.caja.open)return abrirCaja(()=>cobrar());const T=totals();const rc=pM(RECV);if(PAY==='ef'&&rc>0&&rc<T.total)return toast('El pago en efectivo es menor que el total');
  S.seq.sale=(S.seq.sale||0)+1;const sale={id:uid(),n:S.seq.sale,ts:now(),items:CART.map(l=>({pid:l.pid,name:l.name,qty:l.qty,price:l.price,cost:l.cost,unit:l.unit})),sub:T.sub,discPct:DISC,disc:T.disc,total:T.total,pay:PAY,recv:PAY==='ef'&&rc>0?rc:0,change:PAY==='ef'&&rc>0?rc-T.total:0,caja:S.caja.open.id};
  sale.items.forEach(i=>{const p=S.products.find(x=>x.id===i.pid);if(p)p.stock=Math.round((p.stock-i.qty)*1000)/1000;});
- S.sales.push(sale);save();CART=[];DISC=0;RECV='';PAY='ef';
+ S.sales.push(sale);save();CART=[];SEL=-1;DISC=0;RECV='';PAY='ef';
  modal(`<div data-fixed></div><h2 class="ok-t">✔ Venta N.º ${sale.n} registrada</h2><p style="font-size:1.4rem;margin:.2rem 0"><b>${$m(sale.total)}</b> · ${payN(sale.pay)}</p>${sale.recv?`<p style="font-size:1.25rem">Vuelto: <b>${$m(sale.change)}</b></p>`:''}<div class="row" style="justify-content:flex-end;margin-top:1rem">${S.biz.ticket?'<button class="btn" data-pr>🖨 Imprimir ticket</button>':''}<button class="btn pr" data-x autofocus>Nueva venta (Enter)</button></div>`,m=>{m.querySelector('[data-x]').onclick=()=>{close();V.vender();};const p=m.querySelector('[data-pr]');if(p)p.onclick=()=>ticket(sale);});}
+
+/* ----- teclas F (como en el Sistema VB) ----- */
+const FK=[[1,'Efectivo',()=>setPay('ef')],[2,'Débito',()=>setPay('deb')],[3,'Crédito',()=>setPay('cre')],[4,'Transf. / QR',()=>setPay('tr')],
+ [5,'Descuento',()=>fDesc()],[6,'Importe libre',()=>libre()],[7,'Borrar venta',()=>vaciar()],[8,'Reimprimir',()=>fReimp()],
+ [9,'Cantidad',()=>fCant()],[10,'Precio',()=>fPrecio()],[11,'Buscar',()=>fBuscar()],[12,'Cobrar',()=>cobrar()]];
+function fbar(){const b=$('#fbar');if(!b)return;b.innerHTML=FK.map(k=>{const on=(k[0]<=4&&['ef','deb','cre','tr'][k[0]-1]===PAY)||(k[0]===5&&DISC>0);return `<button type="button" class="fk ${on?'on':''} ${k[0]===12?'go':''}" data-fk="${k[0]}" title="${k[1]} (F${k[0]})"><b>${k[0]===5&&DISC?'Desc. '+DISC+' %':k[1]}</b><small>F${k[0]}</small></button>`;}).join('');
+ b.querySelectorAll('[data-fk]').forEach(x=>x.onclick=()=>FK[+x.dataset.fk-1][2]());}
+function setPay(k){PAY=k;cart();if(k==='ef'){const r=$('#recv');if(r){r.focus();r.select();}}}
+function vaciar(){if(!CART.length)return toast('La venta está vacía');ask('Borrar la venta','Se quitan todos los productos de la venta actual.',()=>{CART=[];SEL=-1;DISC=0;RECV='';cart();fBuscar();},'Borrar',true);}
+function fBuscar(){const q=$('#q');if(q){q.focus();q.select();}}
+function selL(){if(!CART.length){toast('Primero agregá un producto');return null;}if(SEL<0||SEL>=CART.length)SEL=CART.length-1;return CART[SEL];}
+function fCant(){const l=selL();if(!l)return;modal(`<h2>Cantidad · ${esc(l.name)}</h2><label class="f"><span>${l.unit==='kg'?'Kilos (ej.: 0,350)':'Unidades'}</span><input class="in" id="fq" inputmode="decimal" value="${String(l.qty).replace('.',',')}" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Aceptar</button></div>`,m=>{const i=m.querySelector('#fq');setTimeout(()=>i.select(),40);m.querySelector('[data-x]').onclick=close;const ok=()=>{const n=pQ(i.value);if(!(n>0))return toast('Ingresá una cantidad');l.qty=l.unit==='kg'?Math.round(n*1000)/1000:Math.max(1,Math.round(n));close();cart();fBuscar();};m.querySelector('[data-ok]').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function fPrecio(){const l=selL();if(!l)return;modal(`<h2>Precio · ${esc(l.name)}</h2><p class="mut sm">Cambia el precio sólo en esta venta. El precio del producto no se modifica.</p><label class="f"><span>Precio ${l.unit==='kg'?'por kg ':''}($)</span><input class="in" id="fpz" inputmode="decimal" value="${mIn(l.price)}" autofocus></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Aceptar</button></div>`,m=>{const i=m.querySelector('#fpz');setTimeout(()=>i.select(),40);m.querySelector('[data-x]').onclick=close;const ok=()=>{const v=pM(i.value);if(isNaN(v)||v<0)return toast('Revisá el precio');if(v!==l.price)l.chg=1;l.price=v;close();cart();fBuscar();};m.querySelector('[data-ok]').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function fDesc(){if(!CART.length)return toast('Primero agregá un producto');modal(`<h2>Descuento a toda la venta</h2><div class="pays" style="grid-template-columns:repeat(4,1fr)">${[0,5,10,15,20,25,30,50].map(d=>`<button data-d="${d}" class="${d===DISC?'on':''}">${d} %</button>`).join('')}</div><label class="f"><span>Otro porcentaje</span><input class="in" id="dp" inputmode="decimal" autofocus placeholder="Ej.: 12"></label><div class="row" style="justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn pr" data-ok>Aplicar</button></div>`,m=>{const set=d=>{if(!(d>=0&&d<=100))return toast('Entre 0 y 100');DISC=d;close();cart();fBuscar();};m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>set(+b.dataset.d));m.querySelector('[data-x]').onclick=close;const ok=()=>{const v=m.querySelector('#dp').value.trim();set(v===''?DISC:pQ(v));};m.querySelector('[data-ok]').onclick=ok;m.querySelector('#dp').onkeydown=e=>{if(e.key==='Enter')ok();};});}
+function fReimp(){const s=okSales().slice(-1)[0];if(!s)return toast('Todavía no hay ventas');ticket(s);toast('Reimprimiendo la venta N.º '+s.n);}
+document.addEventListener('keydown',e=>{const m=/^F(\d{1,2})$/.exec(e.key);if(!m||$('#app').hidden||$('#lk'))return;const n=+m[1];if(n<1||n>12)return;
+ const md=$('#ov').classList.contains('on');
+ if(cur!=='vender'){if(n===1&&!md){e.preventDefault();go('vender');}return;}
+ e.preventDefault();
+ if(md){if(n===12){const b=$('#md [data-ok]')||($('#md [data-fixed]')&&$('#md [data-x]'));if(b)b.click();}return;}
+ FK[n-1][2]();});
 
 /* ----- ticket ----- */
 function ticket(s){const w=S.biz.w===58?58:80;const B=S.biz;const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:${w}mm auto;margin:3mm}body{font:12px/1.35 monospace;width:${w-6}mm;margin:0;color:#000}h1{font-size:15px;text-align:center;margin:0 0 2px}.c{text-align:center}.r{text-align:right}table{width:100%;border-collapse:collapse}td{vertical-align:top;padding:1px 0}hr{border:0;border-top:1px dashed #000;margin:4px 0}.t{font-size:15px;font-weight:bold}</style></head><body>
@@ -409,7 +440,9 @@ V.ayuda=function(){$('#view').innerHTML=`<div class="card help" style="max-width
 <h2>6 · 💾 Copias de seguridad (muy importante)</h2><ul><li>Todo se guarda <b>sólo en esta computadora</b>. Si se rompe o se formatea, sin copia se pierde todo.</li><li>Tocá <b>💾 Copia</b> (arriba a la derecha) cada día. Se baja un archivo <b>.vbpv</b> a <b>Descargas</b>.</li><li><b>Pasalo a un pendrive, mandalo por correo o subilo a Drive.</b> Una copia en la misma PC no sirve si la PC falla.</li><li>Para recuperar: <b>⚙️ Configuración → ♻ Restaurar una copia</b> y elegí el archivo.</li><li>Cambio de computadora: instalá VB Punto de Venta en la nueva y restaurá la última copia.</li></ul>
 <h2>7 · Reportes</h2><p>En <b>📊 Reportes</b> ves lo vendido, el ticket promedio, la ganancia estimada, formas de pago, los más vendidos y lo que tiene poco stock.</p>
 <h2>8 · Configuración</h2><ul><li>Datos del negocio (salen en el ticket).</li><li>Ticket: ancho del papel (58 u 80 mm) y mensaje.</li><li>PIN de acceso opcional y botón 🔒 para bloquear.</li></ul>
-<h2>Atajos</h2><ul><li>En Vender, <b>Enter</b> agrega el producto buscado o escaneado.</li><li>En el pago en efectivo, <b>Enter</b> cobra.</li><li><b>Esc</b> cierra las ventanas.</li></ul>
+<h2>⌨ Teclas rápidas (como en el Sistema VB)</h2><p>En <b>Vender</b> tenés la barra de botones con teclas F arriba. Desde cualquier otra pantalla, <kbd>F1</kbd> te lleva a Vender.</p>
+<table class="t" style="max-width:640px"><tr><td><kbd>F1</kbd> Efectivo</td><td><kbd>F2</kbd> Débito</td><td><kbd>F3</kbd> Crédito</td></tr><tr><td><kbd>F4</kbd> Transferencia / QR</td><td><kbd>F5</kbd> Descuento</td><td><kbd>F6</kbd> Importe libre</td></tr><tr><td><kbd>F7</kbd> Borrar venta</td><td><kbd>F8</kbd> Reimprimir último ticket</td><td><kbd>F9</kbd> Cantidad</td></tr><tr><td><kbd>F10</kbd> Precio (sólo esta venta)</td><td><kbd>F11</kbd> Ir al buscador</td><td><kbd>F12</kbd> <b>Cobrar</b></td></tr></table>
+<ul><li><kbd>F9</kbd> y <kbd>F10</kbd> cambian la línea marcada (la última agregada, o la que toques).</li><li>Escribí <b>3*</b> y escaneá (o escribí el código) para sumar 3 unidades de una vez.</li><li><kbd>Enter</kbd> agrega el producto buscado; en el pago en efectivo, cobra.</li><li>Con una ventana abierta, <kbd>F12</kbd> confirma y <kbd>Esc</kbd> la cierra. Después de cobrar, <kbd>Enter</kbd> o <kbd>F12</kbd> empieza la venta siguiente.</li></ul>
 <h2>Preguntas frecuentes</h2><ul><li><b>¿Necesita internet?</b> No. Sólo para abrir WhatsApp o la web de Vincular Business.</li><li><b>¿Puedo usarlo en dos computadoras a la vez?</b> No: cada computadora tiene sus propios datos. Para varias cajas conectadas está el Sistema VB con nube.</li><li><b>¿Es factura?</b> No, el ticket es un comprobante interno.</li><li><b>¿Vincular Business ve mis datos?</b> No. No salen nunca de esta computadora.</li></ul>
 <h2>¿Necesitás ayuda o querés más?</h2><div class="row"><button class="btn" data-wa="Hola Vincular Business, necesito ayuda con VB Punto de Venta (edición gratuita).">💬 Ayuda por WhatsApp</button><button class="btn pr" data-go3="mejorar">🚀 Mejorá tu sistema</button></div></div>`;bindCommon();};
 
@@ -425,7 +458,7 @@ function wizard(){$('#app').hidden=true;let w=$('#wz');if(!w){w=document.createE
   <li><b>Vos sos responsable de hacer copias de seguridad</b> (botón 💾 Copia) y guardarlas fuera de la computadora (pendrive, correo o Drive).</li>
   <li>Se entrega <b>«tal cual»</b>, sin garantías. Vincular Business no se responsabiliza por pérdidas de datos, fallas del equipo, virus o errores de carga.</li>
   <li>El ticket es un comprobante interno: <b>no reemplaza a la factura</b>.</li></ul>
-  <label class="row" style="gap:.5rem;align-items:flex-start;margin-top:.4rem;cursor:pointer"><input type="checkbox" id="wok" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Leí y acepto.</b> Entiendo que mis datos quedan sólo en esta computadora y que hacer las copias de seguridad es mi responsabilidad.</span></label></div>
+  <label class="row" style="gap:.5rem;align-items:flex-start;flex-wrap:nowrap;margin-top:.4rem;cursor:pointer"><input type="checkbox" id="wok" style="width:20px;height:20px;margin-top:2px"><span class="sm"><b>Leí y acepto.</b> Entiendo que mis datos quedan sólo en esta computadora y que hacer las copias de seguridad es mi responsabilidad.</span></label></div>
  <div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="btn" id="wrs">♻ Ya tengo una copia: restaurar</button><button class="btn pr lg" id="wgo">Empezar</button></div></div>
  <p class="mut sm" style="text-align:center">VB Punto de Venta ${APP.ver} · Vincular Business · vincularbusiness.com.ar</p></div>`;
  w.querySelector('#wrs').onclick=()=>{if(!w.querySelector('#wok').checked)return toast('Primero leé y aceptá el aviso');restore();};
