@@ -2,7 +2,11 @@
 
 Punto de venta simple y gratuito de **Vincular Business**, para ofrecer en persona a comercios. Funciona **sin internet** y guarda los datos **sólo en la computadora del cliente** (no usa servidores de VB).
 
-> Uso interno de Vincular Business. No se publica en la web: se entrega en persona.
+> Dos formas de entrega:
+> - **Gratis en el navegador:** se publica en la web en `vincularbusiness.com.ar/gratis` (copia en `web/public/pdv/index.html` del repo vincular-business). Al copiarlo, actualizar esa copia.
+> - **Instalado (pago único):** lo instala Vincular Business en la computadora del cliente con el instalador de `dist/`. El precio no se publica.
+>
+> El programa detecta solo en qué modo está: desde la web muestra el aviso de la versión navegador y ofrece «Que me lo instalen»; instalado (abierto desde el archivo) no.
 
 ## Qué incluye
 - **Vender**: buscador y lector de códigos, productos por unidad o por kilo, importe libre, descuento, 4 formas de pago y vuelto, ticket 58/80 mm.
@@ -23,7 +27,7 @@ Punto de venta simple y gratuito de **Vincular Business**, para ofrecer en perso
 | `instalador/` | `INSTALAR.bat` / `instalar.ps1`, `DESINSTALAR.bat` / `desinstalar.ps1` |
 | `manual/` | `manual.html`, capturas y el PDF generado |
 | `herramientas/` | `capturas.py` (capturas del manual) y `armar.py` (arma el instalador) |
-| `dist/` | **Instalador listo**: `VB-PuntoDeVenta-v1.0.0.zip` |
+| `dist/` | **Instalador listo**: `VB-PuntoDeVenta-v<versión>.zip` |
 
 ## Armar una versión nueva
 1. Cambiar `ver:'1.0.0'` en `app/index.html` (y la versión en `instalador/instalar.ps1`).
