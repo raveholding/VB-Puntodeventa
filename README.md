@@ -8,17 +8,20 @@ Punto de venta simple y gratuito de **Vincular Business**, para ofrecer en perso
 >
 > El programa detecta solo en qué modo está: desde la web muestra el aviso de la versión navegador y ofrece «Que me lo instalen»; instalado (abierto desde el archivo) no.
 
-## Qué incluye
-- **Vender**: buscador y lector de códigos, productos por unidad o por kilo, importe libre, descuento, 4 formas de pago y vuelto, ticket 58/80 mm.
-- **Productos**: alta, stock y mínimo, importar/exportar planilla CSV, aumento de precios por %.
-- **Caja**: apertura, ingresos y retiros, cierre con arqueo y diferencia, impresión del cierre.
-- **Ventas**: historial por día, reimpresión, anulación con motivo (devuelve stock), exportación.
-- **Reportes**: vendido, ticket promedio, ganancia estimada, por día, por forma de pago, más vendidos y poco stock.
-- **Configuración**: datos del negocio, ticket, PIN, copias de seguridad (guardar/restaurar), responsabilidad.
-- **Avisos de copia de seguridad** (amarillo a los 3 días, rojo a los 7) y copia propuesta al cerrar caja.
-- **Aceptación de responsabilidad** en el primer uso (queda registrada con fecha y nombre).
-- **Mejorá tu sistema**: planes, pedido de mejora por WhatsApp a VB con los datos del negocio y enlaces a la web.
-- **Ayuda** dentro del programa y **manual PDF**.
+## Qué incluye (v1.2 · visual del Sistema VB)
+Mismo diseño que el Sistema VB (tema oscuro/claro, naranja, buscador **Ctrl+K**, chip de caja) y los módulos ordenados como en VB:
+- **Gestión de caja** (F1): reúne **Vender**, **Caja** y **Cuentas corrientes**.
+  - Barra de teclas **F1–F12** (Efectivo, Débito, Crédito, Cta. cte./Fiado, Nota de crédito, Reintegro, Borrar operación, SIN ARCA, Cantidad, Precio, Buscar, Cobrar).
+  - **Confirmar cobro**: efectivo con importe recibido y vuelto, **pago dividido en varios medios**, fiado a cuenta corriente con límite por cliente, comprobante interno.
+  - Más vendidos (últimos 30 días) y **★ Fijar**, **＋ Artículo**, productos por kilo, descuento, **tickets en espera**, `3*código`.
+  - **Nota de crédito** (devolución total/parcial con reposición de stock y reintegro por caja o cuenta corriente) y **Reintegro**.
+  - Caja con apertura, ingresos/egresos, cierre con arqueo, impresión del cierre.
+- **Productos y stock**: Productos (alta, importar/exportar CSV, aumento por %) + Stock (ingresos, ajustes, historial de movimientos, valor del stock).
+- **Ventas** (historial, reimpresión, anulación, notas de crédito del día), **Reportes** y **Configuración** (datos, ticket, PIN, apariencia, copias de seguridad).
+- **Mejorá tu sistema**: «Seguís vendiendo y facturando sin luz ni internet · Tienda online conectada al stock · Club de clientes y puntos».
+- Avisos de copia de seguridad, aceptación de responsabilidad, ayuda dentro del programa y manual PDF.
+- **No incluye** (sólo en el Sistema VB): presupuestos, pantalla del cliente, facturación ARCA, nube, tienda online, club de clientes.
+- Los datos de versiones anteriores se conservan (la app agrega los campos nuevos al abrir).
 
 ## Estructura
 | Carpeta | Contenido |
@@ -30,7 +33,7 @@ Punto de venta simple y gratuito de **Vincular Business**, para ofrecer en perso
 | `dist/` | **Instalador listo**: `VB-PuntoDeVenta-v<versión>.zip` |
 
 ## Armar una versión nueva
-1. Cambiar `ver:'1.0.0'` en `app/index.html` (y la versión en `instalador/instalar.ps1`).
+1. Cambiar `ver:'1.2.0'` en `app/index.html` (y la versión en `instalador/instalar.ps1`).
 2. `python3 herramientas/capturas.py` (si cambió la interfaz) y `python3 herramientas/armar.py`.
 3. Entregar `dist/VB-PuntoDeVenta-v<versión>.zip`.
 
