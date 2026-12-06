@@ -44,3 +44,7 @@ Mismo diseño que el Sistema VB (tema oscuro/claro, naranja, buscador **Ctrl+K**
 
 ## Datos y privacidad
 Todo queda en IndexedDB del perfil local. El programa no hace conexiones de red (`connect-src 'none'`). Sólo abre WhatsApp o la web de VB cuando el usuario lo pide.
+
+## 1.3.0 · Acceso con el diseño de Vincular Business (06/12/2026)
+- La pantalla del PIN es la misma que el «Acceso del equipo» de Almacén RAVE y las demos: pantalla dividida en la computadora, PIN con ojo, botón Entrar, tema claro/oscuro y pie de Vincular Business.
+- La bienvenida del primer uso usa el mismo fondo y tarjeta.
