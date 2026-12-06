@@ -45,6 +45,9 @@ Mismo diseño que el Sistema VB (tema oscuro/claro, naranja, buscador **Ctrl+K**
 ## Datos y privacidad
 Todo queda en IndexedDB del perfil local. El programa no hace conexiones de red (`connect-src 'none'`). Sólo abre WhatsApp o la web de VB cuando el usuario lo pide.
 
+## 1.4.1 · Más compacto en el celular (06/12/2026)
+- En pantallas chicas: tarjetas del inicio en dos columnas, textos y botones más chicos, aviso del navegador compacto y menú inferior más angosto.
+
 ## 1.4.0 · Más funciones: lo que sumás en otros planes (06/12/2026)
 - Nueva pantalla «Más funciones» en el menú: las funciones de VB Base, Crecer, Pro y Total (y NFC como extra) con su candado, filtro por plan y botón «Lo quiero» que arma el pedido por WhatsApp. Enlace desde Configuración.
 

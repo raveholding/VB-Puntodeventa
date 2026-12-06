@@ -79,7 +79,7 @@ Acceso (Join-Path $inicio 'Desinstalar VB Punto de Venta.lnk') (Join-Path $desti
 Write-Host '  OK: Escritorio y menu Inicio' -ForegroundColor Green
 
 # 4) Registro local de la instalacion (solo en esta PC)
-"Instalado: $(Get-Date -Format 'yyyy-MM-dd HH:mm')`r`nNavegador: $nav`r`nEquipo: $env:COMPUTERNAME`r`nVersion: 1.4.0" | Set-Content -Encoding UTF8 (Join-Path $destino 'instalacion.txt')
+"Instalado: $(Get-Date -Format 'yyyy-MM-dd HH:mm')`r`nNavegador: $nav`r`nEquipo: $env:COMPUTERNAME`r`nVersion: 1.4.1" | Set-Content -Encoding UTF8 (Join-Path $destino 'instalacion.txt')
 
 Write-Host ''
 Write-Host '  =====================================================' -ForegroundColor DarkYellow
