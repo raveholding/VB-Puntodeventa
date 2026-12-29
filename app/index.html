@@ -746,23 +746,24 @@ const FUNC=[
  ['Base','🧾','Factura electrónica ARCA','Facturás desde el mismo cobro, con tu certificado. Hoy emitís un ticket interno.'],
  ['Base','👥','Varias cajas, usuarios y permisos','Cada cajero con su caja y su PIN, y cada uno ve sólo lo suyo.'],
  ['Base','📦','Compras y proveedores','Ingresá mercadería, controlá costos y lo que le debés a cada proveedor.'],
- ['Base','🏷️','Etiquetas de precios e inventario con el celular','Imprimí etiquetas de góndola y contá el stock con el celular.'],
+ ['Base','🏷️','Etiquetas, informes y calendario','Imprimí etiquetas de góndola, mirá qué se vende y no te olvides de un pago.'],
  ['Base','☁️','Nube y copias automáticas','Tus datos respaldados solos, y tu negocio en el celular.'],
  ['Crecer','🏪','Venta mayorista y precio por cantidad','Precio por display, fardo o pallet, y cuenta corriente con límite por cliente.'],
- ['Crecer','⭐','Club de clientes y puntos','Sellos, puntos, cupones y monedero para que vuelvan.'],
+ ['Base','⭐','Club con sellos y cupones','Tus clientes suman sellos y vuelven por su premio.'],
+ ['Crecer','🎁','Club completo','Niveles, cashback, ruleta, monedero, gift cards y sorteos.'],
+ ['Crecer','💵','Listas de precios, dólares y producción','Un precio por grupo de clientes, costos en dólares, recetas e inventario con el celular.'],
  ['Crecer','🛍️','Tienda online y pedidos por WhatsApp','Tu catálogo en la web con el mismo stock del local.'],
  ['Crecer','🕒','Personal: fichaje, horarios y tareas','Tu equipo ficha y queda todo listo para liquidar.'],
  ['Crecer','💬','Atención al cliente','WhatsApp, Instagram y Messenger en un solo lugar.'],
- ['Pro','🚀','Launch Pad','Los accesos y tareas del día en una sola pantalla.'],
- ['Pro','🧠','Centro inteligente','Análisis de tu negocio, alertas y qué reponer.'],
+ ['Pro','📅','Turnos automáticos por WhatsApp','Tu cliente saca, cambia o cancela su turno solo.'],
  ['Pro','🎨','Estudio de diseño y Cartelera TV','Creá carteles y promos y mostralos en la pantalla del local.'],
  ['Pro','🔔','Notificaciones push','Avisos al celular de lo que importa, al instante.'],
- ['Pro','📈','Finanzas','Resultados, flujo de fondos y gastos del negocio.'],
+ ['Pro','📈','Finanzas y cheques','Resultados, flujo de fondos, gastos y cartera de cheques.'],
  ['Pro','🛡️','Portero y seguridad (opcional)','Control de quién entra y sale, alarmas y avisos al celular del dueño.'],
  ['Total','🤖','Asistente de voz y con IA','Le pedís al sistema por voz o por escrito.'],
  ['Total','🧾','Lectura de facturas con IA','Sacás una foto a la factura del proveedor y se carga sola.'],
  ['Total','📚','Contabilidad completa y bots','Asientos, balances y automatizaciones.'],
- ['Extra','📲','NFC: tarjetas y llaveros','Puntos con un toque, ingreso de socios y fichaje del equipo.']];
+ ['Extra','📲','NFC: tarjetas y llaveros','Sellos con un toque, ingreso de socios y fichaje del equipo.']];
 let fPlan='Todos';
 V.funciones=function(){const T=['Todos','Base','Crecer','Pro','Total','Extra'];const L=FUNC.filter(f=>fPlan==='Todos'||f[0]===fPlan);
  $('#view').innerHTML=`<div class="card upc" style="margin-bottom:1rem"><h3 style="font-size:1.3rem">Lo que podrías tener</h3><p class="mut" style="max-width:760px">Estas funciones no vienen en la edición gratuita. Se suman al pasar a un plan del Sistema VB: <b>Base</b>, <b>Crecer</b>, <b>Pro</b> o <b>Total</b>. Tocá la que te interese y te armamos la propuesta.</p><div class="row"><button class="btn pr lg" data-pl="vb">🚀 Quiero el Sistema VB</button><a class="btn lg" href="${APP.web}#funciones" target="_blank" rel="noopener">📋 Ver el cuadro de planes</a></div></div>
