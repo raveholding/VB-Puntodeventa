@@ -12,7 +12,7 @@ const M=['efectivo','efectivo','debito','transferencia','efectivo','credito','ef
 P.forEach((p,i)=>{S.products[i].stock=p[5];});S.sales.sort((a,b)=>a.ts-b.ts);const f=S.cfg.free;f.bk={last:Date.now()-36e5,mark:f.ch};save(false);}"""
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_context(viewport={'width':1280,'height':760},device_scale_factor=1.5).new_page();g.goto('file://'+R+'/app/index.html');g.wait_for_timeout(3000)
-    g.fill('#w1','Almacén Don José');g.fill('#w3','387 5550000');g.fill('#w4','José');g.fill('#w5','almacén');g.check('#wok');g.screenshot(path=OUT+'/01-bienvenida.png');g.click('#wgo');g.wait_for_timeout(900);g.evaluate(SEED);g.evaluate('rerender()');g.wait_for_timeout(300)
+    g.fill('#w1','Almacén Don José');g.fill('#w3','387 5550000');g.fill('#w4','José');g.fill('#w5','almacén');g.check('#wok');g.screenshot(path=OUT+'/01-bienvenida.png');g.click('#wgo');g.wait_for_timeout(900);g.fill('#va-n','José');g.fill('#va-a','Pérez');g.fill('#va-m','jose@ejemplo.com');g.fill('#va-p','clave de prueba');g.screenshot(path=OUT+'/01b-cuenta.png');g.click('[data-act=vaCrear]');g.wait_for_timeout(1200);g.click('[data-act=vaSigue]');g.wait_for_timeout(600);g.screenshot(path=OUT+'/01c-elegir.png');g.click('[data-k=pin]');g.fill('#va-p1','2468');g.fill('#va-p2','2468');g.click('[data-va]');g.wait_for_timeout(1500);g.evaluate(SEED);g.evaluate('rerender()');g.wait_for_timeout(300)
     def shot(n,s=None):
         if s:g.evaluate("s=>{location.hash='#panel/'+s}",s);g.wait_for_timeout(900)
         g.evaluate("document.querySelectorAll('#toast div').forEach(x=>x.remove())");g.screenshot(path=f'{OUT}/{n}.png')

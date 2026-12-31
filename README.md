@@ -8,8 +8,8 @@ Punto de venta simple y gratuito de **Vincular Business**, para ofrecer en perso
 >
 > El programa detecta solo en qué modo está: desde la web muestra el aviso de la versión navegador y ofrece «Que me lo instalen»; instalado (abierto desde el archivo) no.
 
-## Qué incluye (versión 2.0 · 31/12/2026)
-Las **mismas pantallas del Sistema VB**, armadas desde la fuente única: Vender POS, caja con arqueo y cierre, movimientos y pagos, inventario con el alta de producto completa (foto, varios códigos, margen, vencimientos, combos), importar desde Excel, cambio de precios por porcentaje, clientes con fiado, reportes, copias `.vbpv`, PIN y «Más funciones» con los planes.
+## Qué incluye (versión 2.1 · 31/12/2026)
+Las **mismas pantallas del Sistema VB**, armadas desde la fuente única: Vender POS, caja con arqueo y cierre, movimientos y pagos, inventario con el alta de producto completa (foto, varios códigos, margen, vencimientos, combos), importar desde Excel, cambio de precios por porcentaje, clientes con fiado, reportes, copias `.vbpv`, ingreso con correo y clave o PIN, y «Más funciones» con los planes.
 - **No incluye** (con candado, sólo en el Sistema VB): factura ARCA, presupuestos, compras y proveedores, etiquetas, Club, tienda online, varias cajas y usuarios, finanzas.
 - Al abrir la 2.0 por primera vez **pasa sola** los productos, ventas, clientes, fiado, cajas y cierres de la 1.0. La base anterior no se toca.
 
