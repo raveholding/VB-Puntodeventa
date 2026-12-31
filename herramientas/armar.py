@@ -3,7 +3,7 @@
 import asyncio,os,re,shutil,zipfile
 from playwright.async_api import async_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER=re.search(r"ver:'([\d.]+)'",open(R+'/app/index.html',encoding='utf8').read()).group(1)
+VER=re.search(r"FREE=\{ver:'([\d.]+)'",open(R+'/app/index.html',encoding='utf8').read()).group(1)
 PDF='Manual de usuario - VB Punto de Venta.pdf'
 async def pdf(out):
   async with async_playwright() as p:

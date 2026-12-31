@@ -3,25 +3,15 @@
 Punto de venta simple y gratuito de **Vincular Business**, para ofrecer en persona a comercios. Funciona **sin internet** y guarda los datos **sólo en la computadora del cliente** (no usa servidores de VB).
 
 > Dos formas de entrega:
-> - **Gratis en el navegador:** se publica en la web en `vincularbusiness.com.ar/gratis` (copia en `web/public/pdv/index.html` del repo vincular-business). Al copiarlo, actualizar esa copia.
+> - **Gratis en el navegador:** se publica en `vincularbusiness.com.ar/gratis/usar` (repo vincular-business). Sale de la misma compilación (`/tmp/free/web`).
 > - **Instalado (pago único):** lo instala Vincular Business en la computadora del cliente con el instalador de `dist/`. El precio no se publica.
 >
 > El programa detecta solo en qué modo está: desde la web muestra el aviso de la versión navegador y ofrece «Que me lo instalen»; instalado (abierto desde el archivo) no.
 
-## Qué incluye (visual de Vincular Business)
-Mismo diseño que el Sistema VB (tema oscuro/claro, naranja, buscador **Ctrl+K**, chip de caja) y los módulos ordenados como en VB:
-- **Gestión de caja** (F1): reúne **Vender**, **Caja** y **Cuentas corrientes**.
-  - Barra de teclas **F1–F12** (Efectivo, Débito, Crédito, Cta. cte./Fiado, Nota de crédito, Reintegro, Borrar operación, SIN ARCA, Cantidad, Precio, Buscar, Cobrar).
-  - **Confirmar cobro**: efectivo con importe recibido y vuelto, **pago dividido en varios medios**, fiado a cuenta corriente con límite por cliente, comprobante interno.
-  - Más vendidos (últimos 30 días) y **★ Fijar**, **＋ Artículo**, productos por kilo, descuento, **tickets en espera**, `3*código`.
-  - **Nota de crédito** (devolución total/parcial con reposición de stock y reintegro por caja o cuenta corriente) y **Reintegro**.
-  - Caja con apertura, ingresos/egresos, cierre con arqueo, impresión del cierre.
-- **Productos y stock**: Productos (alta, importar/exportar CSV, aumento por %) + Stock (ingresos, ajustes, historial de movimientos, valor del stock).
-- **Ventas** (historial, reimpresión, anulación, notas de crédito del día), **Reportes** y **Configuración** (datos, ticket, PIN, apariencia, copias de seguridad).
-- **Mejorá tu sistema**: «propuesta según el rubro y el uso, y funciones de cada plan».
-- Avisos de copia de seguridad, aceptación de responsabilidad, ayuda dentro del programa y manual PDF.
-- **No incluye** (sólo en el Sistema VB): presupuestos, pantalla del cliente, facturación ARCA, nube, tienda online, club de clientes.
-- Los datos de versiones anteriores se conservan (la app agrega los campos nuevos al abrir).
+## Qué incluye (versión 2.0 · 31/12/2026)
+Las **mismas pantallas del Sistema VB**, armadas desde la fuente única: Vender POS, caja con arqueo y cierre, movimientos y pagos, inventario con el alta de producto completa (foto, varios códigos, margen, vencimientos, combos), importar desde Excel, cambio de precios por porcentaje, clientes con fiado, reportes, copias `.vbpv`, PIN y «Más funciones» con los planes.
+- **No incluye** (con candado, sólo en el Sistema VB): factura ARCA, presupuestos, compras y proveedores, etiquetas, Club, tienda online, varias cajas y usuarios, finanzas.
+- Al abrir la 2.0 por primera vez **pasa sola** los productos, ventas, clientes, fiado, cajas y cierres de la 1.0. La base anterior no se toca.
 
 ## Estructura
 | Carpeta | Contenido |
@@ -33,7 +23,7 @@ Mismo diseño que el Sistema VB (tema oscuro/claro, naranja, buscador **Ctrl+K**
 | `dist/` | **Instalador listo**: `VB-PuntoDeVenta-v<versión>.zip` |
 
 ## Armar una versión nueva
-1. Cambiar `ver:'1.0'` en `app/index.html` (y la versión en `instalador/instalar.ps1`).
+1. En el repo AlmacenRAVE: `sh tools/clientes/armar-free.sh /tmp/free` y copiar `/tmp/free/instalable/index.html` a `app/index.html`. **No editar `app/index.html` a mano.** La versión está en `fuente/modulos/capas/free/free-a-base.js` (`FREE.ver`).
 2. `python3 herramientas/capturas.py` (si cambió la interfaz) y `python3 herramientas/armar.py`.
 3. Entregar `dist/VB-PuntoDeVenta-v<versión>.zip`.
 
@@ -44,13 +34,3 @@ Mismo diseño que el Sistema VB (tema oscuro/claro, naranja, buscador **Ctrl+K**
 
 ## Datos y privacidad
 Todo queda en IndexedDB del perfil local. El programa no hace conexiones de red (`connect-src 'none'`). Sólo abre WhatsApp o la web de VB cuando el usuario lo pide.
-
-## Más compacto en el celular (06/12/2026)
-- En pantallas chicas: tarjetas del inicio en dos columnas, textos y botones más chicos, aviso del navegador compacto y menú inferior más angosto.
-
-## Más funciones: lo que sumás en otros planes (06/12/2026)
-- Nueva pantalla «Más funciones» en el menú: las funciones de VB Base, Crecer, Pro y Total (y NFC como extra) con su candado, filtro por plan y botón «Lo quiero» que arma el pedido por WhatsApp. Enlace desde Configuración.
-
-## Acceso con el diseño de Vincular Business (06/12/2026)
-- La pantalla del PIN es la misma que el «Acceso del equipo» de Almacén RAVE y las demos: pantalla dividida en la computadora, PIN con ojo, botón Entrar, tema claro/oscuro y pie de Vincular Business.
-- La bienvenida del primer uso usa el mismo fondo y tarjeta.
