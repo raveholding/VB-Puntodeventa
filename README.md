@@ -18,7 +18,7 @@ Mismo diseño que el Sistema VB (tema oscuro/claro, naranja, buscador **Ctrl+K**
   - Caja con apertura, ingresos/egresos, cierre con arqueo, impresión del cierre.
 - **Productos y stock**: Productos (alta, importar/exportar CSV, aumento por %) + Stock (ingresos, ajustes, historial de movimientos, valor del stock).
 - **Ventas** (historial, reimpresión, anulación, notas de crédito del día), **Reportes** y **Configuración** (datos, ticket, PIN, apariencia, copias de seguridad).
-- **Mejorá tu sistema**: «Seguís vendiendo y facturando sin luz ni internet · Tienda online conectada al stock · Club de clientes y puntos».
+- **Mejorá tu sistema**: «propuesta según el rubro y el uso, y funciones de cada plan».
 - Avisos de copia de seguridad, aceptación de responsabilidad, ayuda dentro del programa y manual PDF.
 - **No incluye** (sólo en el Sistema VB): presupuestos, pantalla del cliente, facturación ARCA, nube, tienda online, club de clientes.
 - Los datos de versiones anteriores se conservan (la app agrega los campos nuevos al abrir).
